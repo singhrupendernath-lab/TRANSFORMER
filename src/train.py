@@ -8,12 +8,12 @@ device = "cuda" if torch.cuda.is_available() else "cpu"
 tokenizer = get_tokenizer()
 config = GPTConfig(
     vocab_size=tokenizer.get_vocab_size(),
-    block_size=32,
+    block_size=128,
     n_layers=2,
     n_heads=2,
     n_embd=64,
     batch_size=4,
-    epochs=20,
+    epochs=30,
     lr=3e-4
 )
 
