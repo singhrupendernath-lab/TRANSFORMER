@@ -1,0 +1,327 @@
+{
+  "version": "1.0",
+  "truncation": null,
+  "padding": null,
+  "added_tokens": [
+    {
+      "id": 0,
+      "content": "<unk>",
+      "single_word": false,
+      "lstrip": false,
+      "rstrip": false,
+      "normalized": false,
+      "special": true
+    }
+  ],
+  "normalizer": null,
+  "pre_tokenizer": {
+    "type": "Whitespace"
+  },
+  "post_processor": null,
+  "decoder": null,
+  "model": {
+    "type": "BPE",
+    "dropout": null,
+    "unk_token": null,
+    "continuing_subword_prefix": null,
+    "end_of_word_suffix": null,
+    "fuse_unk": false,
+    "byte_fallback": false,
+    "ignore_merges": false,
+    "vocab": {
+      "<unk>": 0,
+      ".": 1,
+      "A": 2,
+      "I": 3,
+      "_": 4,
+      "a": 5,
+      "b": 6,
+      "c": 7,
+      "d": 8,
+      "e": 9,
+      "f": 10,
+      "g": 11,
+      "h": 12,
+      "i": 13,
+      "j": 14,
+      "l": 15,
+      "m": 16,
+      "n": 17,
+      "o": 18,
+      "p": 19,
+      "r": 20,
+      "s": 21,
+      "t": 22,
+      "v": 23,
+      "w": 24,
+      "y": 25,
+      "en": 26,
+      "in": 27,
+      "is": 28,
+      "it": 29,
+      "nd": 30,
+      "ro": 31,
+      "AI": 32,
+      "_b": 33,
+      "at": 34,
+      "ain": 35,
+      "and": 36,
+      "co": 37,
+      "cr": 38,
+      "ct": 39,
+      "de": 40,
+      "ed": 41,
+      "eat": 42,
+      "ect": 43,
+      "fo": 44,
+      "gp": 45,
+      "his": 46,
+      "iro": 47,
+      "i_b": 48,
+      "ject": 49,
+      "mo": 50,
+      "my": 51,
+      "men": 52,
+      "min": 53,
+      "nmen": 54,
+      "pe": 55,
+      "pro": 56,
+      "rit": 57,
+      "rain": 58,
+      "to": 59,
+      "this": 60,
+      "train": 61,
+      "viro": 62,
+      "writ": 63,
+      "enviro": 64,
+      "nda": 65,
+      "conda": 66,
+      "creat": 67,
+      "del": 68,
+      "for": 69,
+      "gpt": 70,
+      "i_bpe": 71,
+      "model": 72,
+      "mini_bpe": 73,
+      "nment": 74,
+      "project": 75,
+      "write": 76,
+      "environment": 77,
+      "created": 78
+    },
+    "merges": [
+      [
+        "e",
+        "n"
+      ],
+      [
+        "i",
+        "n"
+      ],
+      [
+        "i",
+        "s"
+      ],
+      [
+        "i",
+        "t"
+      ],
+      [
+        "n",
+        "d"
+      ],
+      [
+        "r",
+        "o"
+      ],
+      [
+        "A",
+        "I"
+      ],
+      [
+        "_",
+        "b"
+      ],
+      [
+        "a",
+        "t"
+      ],
+      [
+        "a",
+        "in"
+      ],
+      [
+        "a",
+        "nd"
+      ],
+      [
+        "c",
+        "o"
+      ],
+      [
+        "c",
+        "r"
+      ],
+      [
+        "c",
+        "t"
+      ],
+      [
+        "d",
+        "e"
+      ],
+      [
+        "e",
+        "d"
+      ],
+      [
+        "e",
+        "at"
+      ],
+      [
+        "e",
+        "ct"
+      ],
+      [
+        "f",
+        "o"
+      ],
+      [
+        "g",
+        "p"
+      ],
+      [
+        "h",
+        "is"
+      ],
+      [
+        "i",
+        "ro"
+      ],
+      [
+        "i",
+        "_b"
+      ],
+      [
+        "j",
+        "ect"
+      ],
+      [
+        "m",
+        "o"
+      ],
+      [
+        "m",
+        "y"
+      ],
+      [
+        "m",
+        "en"
+      ],
+      [
+        "m",
+        "in"
+      ],
+      [
+        "n",
+        "men"
+      ],
+      [
+        "p",
+        "e"
+      ],
+      [
+        "p",
+        "ro"
+      ],
+      [
+        "r",
+        "it"
+      ],
+      [
+        "r",
+        "ain"
+      ],
+      [
+        "t",
+        "o"
+      ],
+      [
+        "t",
+        "his"
+      ],
+      [
+        "t",
+        "rain"
+      ],
+      [
+        "v",
+        "iro"
+      ],
+      [
+        "w",
+        "rit"
+      ],
+      [
+        "en",
+        "viro"
+      ],
+      [
+        "nd",
+        "a"
+      ],
+      [
+        "co",
+        "nda"
+      ],
+      [
+        "cr",
+        "eat"
+      ],
+      [
+        "de",
+        "l"
+      ],
+      [
+        "fo",
+        "r"
+      ],
+      [
+        "gp",
+        "t"
+      ],
+      [
+        "i_b",
+        "pe"
+      ],
+      [
+        "mo",
+        "del"
+      ],
+      [
+        "min",
+        "i_bpe"
+      ],
+      [
+        "nmen",
+        "t"
+      ],
+      [
+        "pro",
+        "ject"
+      ],
+      [
+        "writ",
+        "e"
+      ],
+      [
+        "enviro",
+        "nment"
+      ],
+      [
+        "creat",
+        "ed"
+      ]
+    ]
+  }
+}

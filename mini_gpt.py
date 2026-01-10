@@ -2,6 +2,7 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 from dataclasses import dataclass
+import random
 
 # -------------------------
 # CONFIG
@@ -14,7 +15,8 @@ class GPTConfig:
     n_heads: int = 2
     n_embd: int = 64
     lr: float = 3e-4
-
+    batch_size: int = 4
+    epochs: int = 20
 
 # -------------------------
 # RMSNorm
@@ -29,15 +31,13 @@ class RMSNorm(nn.Module):
         norm = x.pow(2).mean(-1, keepdim=True)
         return self.weight * x * torch.rsqrt(norm + self.eps)
 
-
 # -------------------------
-# CAUSAL SELF ATTENTION
+# Causal Self-Attention
 # -------------------------
 class CausalSelfAttention(nn.Module):
     def __init__(self, config):
         super().__init__()
         assert config.n_embd % config.n_heads == 0
-
         self.n_heads = config.n_heads
         self.head_dim = config.n_embd // config.n_heads
 
@@ -51,7 +51,6 @@ class CausalSelfAttention(nn.Module):
 
     def forward(self, x):
         B, T, C = x.size()
-
         qkv = self.qkv(x)
         q, k, v = qkv.chunk(3, dim=-1)
 
@@ -67,9 +66,8 @@ class CausalSelfAttention(nn.Module):
         out = out.transpose(1, 2).contiguous().view(B, T, C)
         return self.out(out)
 
-
 # -------------------------
-# FEED FORWARD
+# Feed Forward
 # -------------------------
 class FeedForward(nn.Module):
     def __init__(self, config):
@@ -84,9 +82,8 @@ class FeedForward(nn.Module):
     def forward(self, x):
         return self.net(x)
 
-
 # -------------------------
-# TRANSFORMER BLOCK
+# Transformer Block
 # -------------------------
 class Block(nn.Module):
     def __init__(self, config):
@@ -101,9 +98,8 @@ class Block(nn.Module):
         x = x + self.ff(self.ln2(x))
         return x
 
-
 # -------------------------
-# GPT MODEL
+# GPT Model
 # -------------------------
 class GPT(nn.Module):
     def __init__(self, config):
@@ -135,7 +131,6 @@ class GPT(nn.Module):
                 logits.view(-1, logits.size(-1)),
                 targets.view(-1)
             )
-
         return logits, loss
 
     @torch.no_grad()
@@ -148,11 +143,10 @@ class GPT(nn.Module):
             idx = torch.cat((idx, next_token), dim=1)
         return idx
 
-
 # -------------------------
 # SIMPLE DATASET (CHAR LEVEL)
 # -------------------------
-text = "hello world. this is a tiny transformer. "
+text = "hello world. this is a tiny transformer. we are testing batch training. "
 chars = sorted(list(set(text)))
 stoi = {ch: i for i, ch in enumerate(chars)}
 itos = {i: ch for ch, i in stoi.items()}
@@ -167,34 +161,43 @@ data = encode(text)
 train_data = data[:-1]
 target_data = data[1:]
 
-
 # -------------------------
-# TRAINING
+# TRAINING LOOP
 # -------------------------
 device = "cuda" if torch.cuda.is_available() else "cpu"
-
-config = GPTConfig(
-    vocab_size=len(chars),
-    block_size=16
-)
-
+config = GPTConfig(vocab_size=len(chars), block_size=16)
 model = GPT(config).to(device)
 optimizer = torch.optim.AdamW(model.parameters(), lr=config.lr)
 
-print("Training started...")
+print("Training started with batching...")
 
-for step in range(500):
-    idx = torch.randint(0, len(train_data) - config.block_size, (1,))
-    x = train_data[idx:idx + config.block_size].unsqueeze(0).to(device)
-    y = target_data[idx:idx + config.block_size].unsqueeze(0).to(device)
+for epoch in range(config.epochs):
+    epoch_loss = 0.0
+    for i in range(0, len(train_data) - config.block_size, config.batch_size):
+        batch_x = []
+        batch_y = []
+        for b in range(config.batch_size):
+            start = i + b
+            if start + config.block_size >= len(train_data):
+                continue
+            x = train_data[start:start + config.block_size]
+            y = target_data[start:start + config.block_size]
+            batch_x.append(x)
+            batch_y.append(y)
 
-    logits, loss = model(x, y)
-    optimizer.zero_grad()
-    loss.backward()
-    optimizer.step()
+        if len(batch_x) == 0:
+            continue
 
-    if step % 100 == 0:
-        print(f"step {step} | loss {loss.item():.4f}")
+        x_batch = torch.stack(batch_x).to(device)
+        y_batch = torch.stack(batch_y).to(device)
+
+        logits, loss = model(x_batch, y_batch)
+        optimizer.zero_grad()
+        loss.backward()
+        optimizer.step()
+        epoch_loss += loss.item()
+
+    print(f"Epoch {epoch+1}/{config.epochs} | avg loss {epoch_loss:.4f}")
 
 # -------------------------
 # GENERATION TEST
