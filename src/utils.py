@@ -22,4 +22,6 @@ def encode(tokenizer, text):
     return torch.tensor(tokenizer.encode(text).ids,dtype=torch.long)
 
 def decode(tokenizer, ids):
-    return tokenizer.decode(ids.tolist())
+    text= tokenizer.decode(ids.tolist())
+    text = text.replace(" ", "")
+    return text
