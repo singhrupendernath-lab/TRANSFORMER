@@ -23,5 +23,5 @@ def encode(tokenizer, text):
 
 def decode(tokenizer, ids):
     text= tokenizer.decode(ids.tolist())
-    text = text.replace(" ", "")
+   #text = text.replace(" ", "")
     return text

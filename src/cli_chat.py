@@ -11,10 +11,13 @@ tokenizer = get_tokenizer()
 
 config = GPTConfig(
     vocab_size=tokenizer.get_vocab_size(),
-    block_size=32,
+    block_size=128,
     n_layers=2,
     n_heads=2,
-    n_embd=64
+    n_embd=64,
+    batch_size=4,
+    epochs=30,
+    lr=3e-4
 )
 
 model = GPT(config).to(device)
@@ -51,5 +54,9 @@ while True:
     # Extract only assistant response
     if "Assistant:" in response:
         response = response.split("Assistant:")[-1].strip()
-
+    for stop_token in ["User:", "\n"]:
+     if stop_token in response:
+        response = response.split(stop_token)[0].strip()
+    
+    response = response.split("Assistant:")[-1].strip()
     print(f"AI: {response}\n")
